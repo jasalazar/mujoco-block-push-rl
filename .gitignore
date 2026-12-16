@@ -1,0 +1,11 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# Editor swap files
+*.swp
+.DS_Store
+
+# Trained models (large, and reproducible with the training scripts)
+*.zip
