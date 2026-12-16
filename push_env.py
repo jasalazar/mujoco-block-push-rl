@@ -20,6 +20,9 @@ class PushEnv(gym.Env):
         # The robot decides every 10 physics steps = every 0.02 s (50 decisions per second)
         self.frame_skip = frame_skip
         self.friction_range = friction_range
+
+        if reward_type not in ("progress", "distance"):
+            raise ValueError(f"reward_type must be 'distance' or 'progress'. Got {reward_type!r}.")
         self.reward_type = reward_type
         self.off_table_penalty = off_table_penalty
 
@@ -101,7 +104,7 @@ class PushEnv(gym.Env):
         if self.reward_type == "distance":
             # Every step costs the remaining distances (the taxi meter)
             reward = -1 * dist_block_target - 0.5 * dist_pusher_block
-        else:
+        elif self.reward_type == "progress":
             # Progress = how much closer than last step (positive = closer, negative = farther)
             progress_block = self.prev_dist_block_target - dist_block_target
             progress_pusher = self.prev_dist_pusher_block - dist_pusher_block

@@ -14,3 +14,4 @@ ppo_friction_fixed_seed2_norm          97          0        3
 ppo_friction_random_seed0_norm         39          1       60
 ppo_friction_random_seed1_norm         60          5       35
 ppo_friction_random_seed2_norm         50          8       42
+Conclusion: normalization helped fixed friction (avg 27% -> 68% at 0.5) but hurt random friction (avg 97% -> 49%). Not adopted.
