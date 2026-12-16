@@ -1,0 +1,16 @@
+header = 'friction |           fixed |          random'
+--------------------------------------------
+    0.05 |     30% 36% 56% |     36% 58% 52%
+     0.1 |     32% 40% 60% |     68% 58% 76%
+     0.2 |     90% 62% 68% |     98% 56% 92%
+     0.5 |    100% 52% 88% |   100% 62% 100%
+     1.2 |    100% 40% 96% |   100% 56% 100%
+     2.0 |     90% 22% 86% |   100% 58% 100%
+friction 0.5, 100 episodes per model
+model                             success  off-table  timeout
+ppo_friction_fixed_seed0_mem          100          0        0
+ppo_friction_fixed_seed1_mem           53          6       41
+ppo_friction_fixed_seed2_mem           90          9        1
+ppo_friction_random_seed0_mem         100          0        0
+ppo_friction_random_seed1_mem          59         40        1
+ppo_friction_random_seed2_mem         100          0        0

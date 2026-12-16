@@ -124,3 +124,13 @@ class PushEnv(gym.Env):
             terminated = True
         
         return obs, float(reward), terminated, truncated, {"is_success": success}
+
+def make_env(friction_range=(0.5, 0.5), memory_frames=1, max_steps=250, **env_kwargs):
+    """A PushEnv with the time limit and, if memory_frames > 1, the last few snapshots stacked."""
+    env = gym.wrappers.TimeLimit(PushEnv(friction_range=friction_range,**env_kwargs), max_episode_steps=max_steps)
+    if memory_frames > 1:
+        env = gym.wrappers.FrameStackObservation(env, stack_size=memory_frames)
+        env = gym.wrappers.FlattenObservation(env)  # e.g. 4 snapshots x 10 numbers -> one list of 40
+    return env
+
+
