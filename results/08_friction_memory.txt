@@ -14,3 +14,4 @@ ppo_friction_fixed_seed2_mem           90          9        1
 ppo_friction_random_seed0_mem         100          0        0
 ppo_friction_random_seed1_mem          59         40        1
 ppo_friction_random_seed2_mem         100          0        0
+Conclusion: 4-snapshot memory raised slippery-table success (random friction, 0.05-0.1) from 36% to 58%, and fixed friction at 0.5 from 27% to 80%. Seed 1 weaker in both setups. Adopted.
