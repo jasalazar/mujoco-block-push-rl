@@ -9,3 +9,7 @@ __pycache__/
 
 # Trained models (large, and reproducible with the training scripts)
 *.zip
+
+# Social media and documentation files
+*.pdf
+*.png
