@@ -1,0 +1,18 @@
+Experiment 03: fixed friction (0.5, 0.5) vs random friction (0.1, 1.0), seeds 0, 1, 2
+Reward: distance (-1 x block-target, -0.5 x pusher-block), +10 success, -10 off table
+Training: PPO, 1,000,000 steps per model, 4 envs
+Models: ppo_friction_{fixed,random}_seed{0,1,2}.zip
+
+evaluate_friction.py (50 episodes per cell, seeds 1000-1049; per-seed success, seeds 0 1 2):
+friction |           fixed |          random
+--------------------------------------------
+    0.05 |     40% 26% 22% |     30% 36% 36%
+     0.1 |     38% 26% 24% |     28% 50% 34%
+     0.2 |     34% 26% 22% |     86% 84% 94%
+     0.5 |     36% 28% 18% |   92% 100% 100%
+     1.2 |     34% 28% 20% |   100% 100% 98%
+     2.0 |     36% 22% 18% |     98% 94% 88%
+
+Diagnosis (fixed seed 2 vs random seed 2, 200 episodes at friction 0.5):
+fixed  seed 2: success 22.5%, failures ending off-table 154 of 155
+random seed 2: success 99%, off-table 0

@@ -1,0 +1,10 @@
+Experiment 02: random block (x, y in [-0.15, 0.15]) and target (x, y in [-0.35, 0.35], at least 0.15 m apart)
+Reward: distance (-1 x block-target, -0.5 x pusher-block), +10 success, -10 off table
+Training: PPO, 1,000,000 steps, 4 envs, seed 0, friction 0.5
+Model: ppo_push_rand.zip
+
+Last training log:
+ep_len_mean 69.6 | ep_rew_mean -11.6 | success_rate 1 | total_timesteps 1007616 | time_elapsed 134 s
+
+evaluate.py: Success rate: 100/100
+Independent re-check on 500 new setups (seeds 1000-1499): 500/500, mean 57 steps per episode

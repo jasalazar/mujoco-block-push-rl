@@ -5,20 +5,23 @@ import mujoco
 import numpy as np
 
 SCENE_PATH = Path(__file__).parent / "scene.xml"
-OFF_TABLE_PENALTY = 10  # small again: with progress rewards there's no meter to stop
+OFF_TABLE_PENALTY = 10  # default, an experiment can pass its own
 
 class PushEnv(gym.Env):
     """A pusher must push a block onto a target on a flat table."""
     
     metadata = {"render_modes": []}
 
-    def __init__(self, frame_skip: int = 10, friction_range=(0.5, 0.5)):
+    def __init__(self, frame_skip: int = 10, friction_range=(0.5, 0.5), reward_type="distance",
+                off_table_penalty=OFF_TABLE_PENALTY):
         self.model = mujoco.MjModel.from_xml_path(str(SCENE_PATH))
         self.data = mujoco.MjData(self.model)  # The simulation's current state
 
         # The robot decides every 10 physics steps = every 0.02 s (50 decisions per second)
         self.frame_skip = frame_skip
         self.friction_range = friction_range
+        self.reward_type = reward_type
+        self.off_table_penalty = off_table_penalty
 
         # Action: the 2 sliders, each between -1 and 1
         self.action_space = gym.spaces.Box(low=-1.0, high=1.0, shape=(2,), dtype=np.float32)
@@ -95,10 +98,14 @@ class PushEnv(gym.Env):
         dist_block_target = np.linalg.norm(self.target_xy - block_xy)
         dist_pusher_block = np.linalg.norm(block_xy - pusher_xy)
 
-        # Progress = how much closer than last step (positive = closer, negative = farther)
-        progress_block = self.prev_dist_block_target - dist_block_target
-        progress_pusher = self.prev_dist_pusher_block - dist_pusher_block
-        reward = 10 * progress_block + 5 * progress_pusher
+        if self.reward_type == "distance":
+            # Every step costs the remaining distances (the taxi meter)
+            reward = -1 * dist_block_target - 0.5 * dist_pusher_block
+        else:
+            # Progress = how much closer than last step (positive = closer, negative = farther)
+            progress_block = self.prev_dist_block_target - dist_block_target
+            progress_pusher = self.prev_dist_pusher_block - dist_pusher_block
+            reward = 10 * progress_block + 5 * progress_pusher
 
         # Remember these distances for the next step
         self.prev_dist_block_target = dist_block_target
@@ -110,7 +117,7 @@ class PushEnv(gym.Env):
             reward += 10
             terminated = success = True
         elif np.any(np.abs(block_xy) > 0.5):
-            reward -= OFF_TABLE_PENALTY
+            reward -= self.off_table_penalty
             terminated = True
         
         return obs, float(reward), terminated, truncated, {"is_success": success}

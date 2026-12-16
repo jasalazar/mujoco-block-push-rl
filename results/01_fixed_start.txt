@@ -1,0 +1,10 @@
+Experiment 01: same start every episode
+Reward: distance (-1 x block-target, -0.5 x pusher-block), +10 success, -10 off table
+Training: PPO, 300,000 steps, 4 envs, seed 0, friction 0.5
+Model: ppo_push.zip
+
+evaluate.py (10 episodes, deterministic):
+episode 0-9: SUCCESS in 33 steps (all identical)
+success rate: 10/10
+
+Note: every episode started identically, so the policy memorized one route.

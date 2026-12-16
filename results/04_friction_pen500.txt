@@ -1,0 +1,22 @@
+Experiment 04: as experiment 03, off-table penalty 500
+Reward: distance (-1 x block-target, -0.5 x pusher-block), +10 success, -500 off table
+Models: ppo_friction_{fixed,random}_seed{0,1,2}_pen.zip
+
+evaluate_friction.py:
+friction |           fixed |          random
+--------------------------------------------
+    0.05 |      16% 4% 36% |      8% 22% 12%
+     0.1 |      16% 6% 40% |      8% 36% 14%
+     0.2 |       8% 6% 92% |      4% 26% 26%
+     0.5 |      4% 2% 100% |      4% 66% 10%
+     1.2 |      6% 0% 100% |       4% 54% 2%
+     2.0 |       0% 0% 98% |       2% 32% 4%
+
+diagnose.py (friction 0.5, 100 episodes per model):
+model                             success  off-table  timeout
+ppo_friction_fixed_seed0_pen            6          1       93
+ppo_friction_fixed_seed1_pen            1          2       97
+ppo_friction_fixed_seed2_pen          100          0        0
+ppo_friction_random_seed0_pen           3          0       97
+ppo_friction_random_seed1_pen          67          0       33
+ppo_friction_random_seed2_pen           7          2       91
