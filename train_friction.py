@@ -2,6 +2,7 @@ from pathlib import Path
 import gymnasium as gym
 from stable_baselines3 import PPO
 from stable_baselines3.common.env_util import make_vec_env
+from stable_baselines3.common.vec_env import VecNormalize
 from push_env import PushEnv
 
 HERE = Path(__file__).parent
@@ -22,11 +23,12 @@ for setup_name, friction_range in SETUPS.items():
                 PushEnv(friction_range=friction_range), max_episode_steps=MAX_STEPS
             )
 
-        env = make_vec_env(make_env, n_envs=4, seed=seed)
+        env = VecNormalize(make_vec_env(make_env, n_envs=4, seed=seed))  # rescale observations and rewards
         model = PPO("MlpPolicy", env, verbose=0, seed=seed)
         print(f"Training {setup_name}, {seed = }")
         model.learn(total_timesteps=TOTAL_TIMESTEPS)
 
-        model_path = HERE / f"ppo_friction_{setup_name}_seed{seed}_prog"
+        model_path = HERE / f"ppo_friction_{setup_name}_seed{seed}_norm"
         model.save(model_path)
+        env.save(HERE / f"ppo_friction_{setup_name}_seed{seed}_norm_stats.pkl")  # the scaling, needed to evaluate
         print(f"Saved {model_path.name}.zip")
